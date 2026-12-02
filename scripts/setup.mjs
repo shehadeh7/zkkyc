@@ -45,8 +45,9 @@ function command(label, args) {
 }
 
 const timings = {};
-timings.circuit_compile_ms = timings.circuit_compile_ms = command('compile', [
-  'scripts/compile-wasi.mjs',
+timings.circuit_compile_ms = command('compile', [
+  'node_modules/circom2/cli.js','circuits/demoGalactica.circom',
+  '--r1cs','--wasm','--sym','-o','build',
 ]);
 
 const ptau = path.join(build, 'powersOfTau28_hez_final_15.ptau');
