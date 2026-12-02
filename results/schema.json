@@ -1,0 +1,17 @@
+{
+  "name": "KycProfessionalTaxDemo/v3",
+  "signatureHash": "Poseidon(3, KYC_checked, Professional_investor, Tax_residence, encoded_TIN, TIN_byte_length)",
+  "attributes": {
+    "KYC_checked": "boolean",
+    "Professional_investor": "boolean",
+    "Tax_residence": "country code as scalar",
+    "Tax_ID": "1..31 printable ASCII characters, reversibly encoded into a scalar plus byte length"
+  },
+  "proofStatements": [
+    "valid issuer signature",
+    "KYC_checked === true",
+    "Professional_investor === true",
+    "Tax_residence in allowedTaxResidences",
+    "ciphertext encrypts the same signed Tax_ID for the configured tax authority"
+  ]
+}

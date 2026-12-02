@@ -1,0 +1,7 @@
+{
+  "role": "tax authority",
+  "sample_only": true,
+  "recoveredTaxId": "00123456789",
+  "matchesSignedCredential": true,
+  "note": "Private demonstration result for the tax authority; not part of the public presentation."
+}

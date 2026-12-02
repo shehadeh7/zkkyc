@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "esModuleInterop": true, "skipLibCheck": true,
+    "types": ["node"], "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": ["demo_galactica.ts", "lib/**/*.ts", "types.d.ts", "vendor/zk-certificates/lib/mimcEncrypt.ts"]
+}

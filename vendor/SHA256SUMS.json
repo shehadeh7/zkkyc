@@ -1,0 +1,42 @@
+[
+  {
+    "path": "vendor/zk-certificates/circuits/ecdh.circom",
+    "sha256": "25f72f9063b2e13ce542329f3b30c1e0a2d3a7ba7476dcc0fad29daa7b31e362"
+  },
+  {
+    "path": "vendor/zk-certificates/circuits/encryptionProof.circom",
+    "sha256": "cfa7a62cb2b3b0219c8bea76dc2d552b061a426446f8c47af893dd7eb560d35a"
+  },
+  {
+    "path": "vendor/zk-certificates/circuits/mimcEncrypt.circom",
+    "sha256": "fbbed375f084c0d7afdac2d24e52ccda3b4e31940b6a4457ed4cbeb522ee370c"
+  },
+  {
+    "path": "vendor/zk-certificates/circuits/privToPubKey.circom",
+    "sha256": "864cb81db508ca967150604002cbe8c851c2344423f719a22d9a03c8185e24e4"
+  },
+  {
+    "path": "vendor/zk-certificates/circuits/providerSignatureCheck.circom",
+    "sha256": "a8e463839ab1cfd4d7461e16756ab3597acb274ee080dfbecb4b3e27f1c26aad"
+  },
+  {
+    "path": "vendor/zk-certificates/circuits/setOperations.circom",
+    "sha256": "a6dcde083e68ef8ac4ca311c9626c1f1d7c3ccbe358d47094413c6bf11476f49"
+  },
+  {
+    "path": "vendor/zk-certificates/contracts/verifierWrappers/ZkKYC.sol",
+    "sha256": "ec669b284026c28d5a4057d5abcdd041d12702e5c82724bdc5931bdc90ec3efd"
+  },
+  {
+    "path": "vendor/zk-certificates/contracts/zkpVerifiers/README.md",
+    "sha256": "6eb5bc34b8fa60f1bebd6b99b6b91d06686f4bca8eb3978758c8aff974777c18"
+  },
+  {
+    "path": "vendor/zk-certificates/lib/keyManagement.ts",
+    "sha256": "491e17195c47ea17e348cfaee978dfeb8492c44aaa2ec4f98eb11b06ab2721cd"
+  },
+  {
+    "path": "vendor/zk-certificates/lib/mimcEncrypt.ts",
+    "sha256": "98ffde46c63797c0397f18d170c3859acdf84f02fc34c64dd0de0ee0d26aae06"
+  }
+]

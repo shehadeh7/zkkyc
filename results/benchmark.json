@@ -1,0 +1,210 @@
+{
+  "credential_schema": "KycProfessionalTaxDemo/v3",
+  "signed_attributes": [
+    "KYC_checked",
+    "Professional_investor",
+    "Tax_residence",
+    "Tax_ID"
+  ],
+  "wrapper_version": "two-approved-issuers/v4",
+  "approved_issuer_keys": [
+    [
+      "5030326846045004514651656814676806502352211049579340702108722036006946682373",
+      "9217549058210088181792653698611713146594876401754774215544531801750454505514"
+    ],
+    [
+      "14276214306688668924197040132174285510127903604260916440767113441334999683999",
+      "6037724549072555875593776165703734191846007963118453219991015914368048292262"
+    ]
+  ],
+  "scope": "Signed KYC_checked, Professional_investor, Tax_residence and Tax_ID; proves KYC=true, professional investor=true, allowed tax residence, and encryption of the signed TIN for the configured tax authority. Wrapper accepts either of two approved issuer keys. Custom composition; no MetaMask, DID, registry, or token minting.",
+  "galactica_commit": "08dad664214dc96849cfb7e67130ed48b7699387",
+  "environment": {
+    "node": "v24.11.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 7745HX with Radeon Graphics",
+    "logical_cpus": 16
+  },
+  "configuration": {
+    "measured_runs": 2,
+    "warmup_runs": 1,
+    "prover_single_thread": true,
+    "allowed_set_size": 3,
+    "approved_issuer_count": 2,
+    "timing_note": "Initialization, compilation, trusted setup, key generation, disk credential serialization, and deployment are excluded from per-operation samples. Witness generation includes the circuit computation. Proving time uses a precomputed witness. Total presentation includes explicit encryption, input preparation, witness generation and proving."
+  },
+  "setup": {
+    "source_sha256": "f0839fbf0d9dd36850722c85d8f12ef9cfc6f193a97f97acaf63d4dab5f70122",
+    "setup_kind": "local demonstration phase 2",
+    "phase1_source": "locally generated power-15 demonstration parameters; not a production ceremony",
+    "attempted_public_ptau_url": "https://storage.googleapis.com/zkevm/ptau/powersOfTau28_hez_final_15.ptau",
+    "timings": {
+      "circuit_compile_ms": 3142.123909,
+      "groth16_setup_ms": 7849.229047,
+      "phase2_contribution_ms": 2270.0289919999996
+    },
+    "note": "All these times are excluded from per-presentation benchmark timings."
+  },
+  "sizes": {
+    "credential_json_utf8_bytes": 404,
+    "presentation_json_utf8_bytes": 1523,
+    "proof_json_utf8_bytes": 721,
+    "public_signals_json_utf8_bytes": 775,
+    "signature_packed_bytes": 64,
+    "ciphertext_body_field_bytes": 64,
+    "encryption_ephemeral_public_key_field_bytes": 64,
+    "encryption_envelope_field_bytes": 128,
+    "proof_abi_bytes": 256,
+    "public_signals_abi_bytes": 416,
+    "proof_and_public_signals_abi_bytes": 672,
+    "submission_calldata_bytes": 676
+  },
+  "measurements_ms": {
+    "signature_issue_ms": {
+      "n": 2,
+      "mean": 18.65481700000055,
+      "median": 18.65481700000055,
+      "min": 18.389469000000645,
+      "max": 18.920165000000452,
+      "sample_std": 0.37525874034843965
+    },
+    "signature_verification_ms": {
+      "n": 2,
+      "mean": 18.23663149999993,
+      "median": 18.23663149999993,
+      "min": 18.10421200000019,
+      "max": 18.369050999999672,
+      "sample_std": 0.18726945282229873
+    },
+    "encryption_ms": {
+      "n": 2,
+      "mean": 19.01712499999985,
+      "median": 19.01712499999985,
+      "min": 18.061429999999746,
+      "max": 19.972819999999956,
+      "sample_std": 1.3515568304923038
+    },
+    "witness_generation_ms": {
+      "n": 2,
+      "mean": 106.59586499999978,
+      "median": 106.59586499999978,
+      "min": 105.47515299999941,
+      "max": 107.71657700000014,
+      "sample_std": 1.584926109914795
+    },
+    "proof_generation_ms": {
+      "n": 2,
+      "mean": 2226.5722590000005,
+      "median": 2226.5722590000005,
+      "min": 2192.8514300000006,
+      "max": 2260.2930880000004,
+      "sample_std": 47.68845370626378
+    },
+    "total_presentation_ms": {
+      "n": 2,
+      "mean": 2352.3212114999997,
+      "median": 2352.3212114999997,
+      "min": 2318.7490659999994,
+      "max": 2385.893357,
+      "sample_std": 47.478183484063244
+    },
+    "offchain_verification_ms": {
+      "n": 2,
+      "mean": 15.779290000000401,
+      "median": 15.779290000000401,
+      "min": 15.348598000000493,
+      "max": 16.20998200000031,
+      "sample_std": 0.6090904676054631
+    },
+    "decryption_ms": {
+      "n": 2,
+      "mean": 9.81109400000014,
+      "median": 9.81109400000014,
+      "min": 9.53715000000011,
+      "max": 10.085038000000168,
+      "sample_std": 0.3874153201307756
+    }
+  },
+  "samples_ms": [
+    {
+      "signature_issue_ms": 18.920165000000452,
+      "signature_verification_ms": 18.369050999999672,
+      "encryption_ms": 19.972819999999956,
+      "witness_generation_ms": 105.47515299999941,
+      "proof_generation_ms": 2260.2930880000004,
+      "total_presentation_ms": 2385.893357,
+      "offchain_verification_ms": 16.20998200000031,
+      "decryption_ms": 10.085038000000168
+    },
+    {
+      "signature_issue_ms": 18.389469000000645,
+      "signature_verification_ms": 18.10421200000019,
+      "encryption_ms": 18.061429999999746,
+      "witness_generation_ms": 107.71657700000014,
+      "proof_generation_ms": 2192.8514300000006,
+      "total_presentation_ms": 2318.7490659999994,
+      "offchain_verification_ms": 15.348598000000493,
+      "decryption_ms": 9.53715000000011
+    }
+  ],
+  "evm": {
+    "chain": "in-process Ganache EVM",
+    "hardfork": "shanghai",
+    "external_network": false,
+    "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+    "optimizer_runs": 200,
+    "solidity_compile_ms": 423.0645079999995,
+    "verifier_deploy_ms": 30.717256999998426,
+    "verifier_deployment_gas": "588506",
+    "policy_wrapper_deployment_gas": "601350",
+    "verification_call_gas_estimate": "325540",
+    "submission_gas_used": "345316",
+    "local_submission_wall_ms": 2035.5918869999987,
+    "verifier_runtime_bytecode_bytes": 2477,
+    "proof_abi_bytes": 256,
+    "public_signals_abi_bytes": 416,
+    "submission_calldata_bytes": 676,
+    "note": "Verification estimate includes transaction overhead. Submission is permissionless; it checks replay, stores used, and emits an event. Deployment/setup are separate.",
+    "approved_issuer_count": 2
+  },
+  "checks": {
+    "text_tin_encoding_preserves_leading_zeros_and_letters": true,
+    "invalid_tin_lengths_rejected": true,
+    "tax_authority_decrypts_exact_signed_tin": true,
+    "different_tax_authority_key_does_not_recover_tin": true,
+    "valid_combined_proof_verifies_offchain": true,
+    "tampered_ciphertext_rejected_offchain": true,
+    "unexpected_nonce_rejected_offchain": true,
+    "invalid_signature_rejected_by_circuit": true,
+    "signed_tin_cannot_be_substituted_before_encryption": true,
+    "signed_tin_length_cannot_be_substituted": true,
+    "valid_signature_with_kyc_unchecked_rejected": true,
+    "valid_signature_with_professional_investor_false_rejected": true,
+    "professional_investor_cannot_be_changed_without_issuer_signature": true,
+    "professional_investor_is_bound_to_issuer_signature": true,
+    "valid_signature_on_nonmember_tax_residence_rejected": true,
+    "duplicate_membership_policy_entries_rejected": true,
+    "second_approved_issuer_verifies_offchain": true,
+    "second_issuer_tin_decryption_matches_signed_credential": true,
+    "unapproved_issuer_proof_is_cryptographically_valid_offchain": true,
+    "unapproved_issuer_rejected_offchain": true,
+    "duplicate_approved_issuer_keys_rejected": true,
+    "solidity_verifier_accepts_valid_combined_proof": true,
+    "same_wrapper_accepts_second_approved_issuer": true,
+    "unapproved_issuer_proof_valid_in_generated_verifier": true,
+    "wrapper_rejects_valid_proof_from_unapproved_issuer": true,
+    "cannot_substitute_other_approved_key_into_existing_proof": true,
+    "solidity_verifier_rejects_changed_ciphertext": true,
+    "policy_wrapper_rejects_changed_issuer": true,
+    "policy_wrapper_rejects_changed_tax_authority": true,
+    "policy_wrapper_rejects_changed_membership_set": true,
+    "policy_wrapper_rejects_changed_nonce": true,
+    "non_deployer_can_submit_valid_proof": true,
+    "invalid_proof_submission_rejected": true,
+    "local_evm_transaction_records_acceptance": true,
+    "replayed_submission_rejected": true,
+    "second_issuer_cannot_reuse_consumed_request": true
+  },
+  "size_note": "JSON sizes are actual compact UTF-8 serialization sizes for this sample. ABI sizes use uncompressed 32-byte field coordinates. The credential is a signed data object, not a minted ERC token. Keys, schema and proving artifacts are separate."
+}

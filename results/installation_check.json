@@ -1,0 +1,18 @@
+{
+  "packaging_version": "4.2",
+  "change": "ganache alias -> npm:@ganache/core@0.10.2; no bundled nested Ganache dependency tree",
+  "clean_install": {
+    "npm": "11.4.2",
+    "host": "Linux",
+    "scripts_enabled": true,
+    "exit_code": 0,
+    "packages_added": 372
+  },
+  "checks": {
+    "typescript": true,
+    "setup": true,
+    "full_demo_checks_passed": 36,
+    "measured_runs": 3
+  },
+  "native_windows_tested": false
+}
