@@ -165,19 +165,19 @@ The generated Solidity verifier and wrapper can be deployed on an EVM chain with
 
 This compiles circuits/kycChecked.circom and generates the Groth16 proving key, verification key, and Solidity verifier:
 
-```
+```bash
 node scripts/setupKycChecked.mjs
 ```
 
 ### 2. Generate the signed credential and witness
 
-```
+```bash
 node --import tsx scripts/testKycChecked.mts
 ```
 
 ### 3. Generate and verify the proof
 
-```
+```bash
 node node_modules/snarkjs/cli.js groth16 prove \
 build/kyc-checked/kycChecked.zkey \
 build/kyc-checked/valid-witness.wtns \
@@ -185,7 +185,7 @@ build/kyc-checked/proof.json \
 build/kyc-checked/public.json
 ```
 
-```
+```bash
 node node_modules/snarkjs/cli.js groth16 verify \
 build/kyc-checked/verification_key.json \
 build/kyc-checked/public.json \
@@ -193,7 +193,7 @@ build/kyc-checked/proof.json
 ```
 
 ### 4. Export Solidity calldata
-```
+```bash
 node node_modules/snarkjs/cli.js zkey export soliditycalldata \
 build/kyc-checked/public.json \
 build/kyc-checked/proof.json \
@@ -207,14 +207,14 @@ test/KycCheckedPolicyVerifier.t.sol
 ```
 
 ### 5. Copy the generated verifier
-```
+```bash
 cp \
 build/kyc-checked/Groth16Verifier.sol \
 src/KycCheckedGroth16Verifier.sol
 ```
 
 ### 6. Build and test the Solidity contracts
-```
+```bash
 forge build
 Shell
 forge test \
