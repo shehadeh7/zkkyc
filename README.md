@@ -159,3 +159,65 @@ These are measurements of this custom composition of Galactica components, not o
 The setup is for a local demonstration, not a production ceremony. The upstream MiMC source has an audit TODO; the execution/rejection checks do not constitute a cryptographic security audit.
 
 The generated Solidity verifier and wrapper can be deployed on an EVM chain with BN254 pairing precompiles. This package tests local EVM execution only. Existing deployments for a different circuit cannot verify this custom proof.
+
+## Separate Circuit Changes
+### 1. Generate the circuit setup
+
+This compiles circuits/kycChecked.circom and generates the Groth16 proving key, verification key, and Solidity verifier:
+
+```
+node scripts/setupKycChecked.mjs
+```
+
+### 2. Generate the signed credential and witness
+
+```
+node --import tsx scripts/testKycChecked.mts
+```
+
+### 3. Generate and verify the proof
+
+```
+node node_modules/snarkjs/cli.js groth16 prove \
+build/kyc-checked/kycChecked.zkey \
+build/kyc-checked/valid-witness.wtns \
+build/kyc-checked/proof.json \
+build/kyc-checked/public.json
+```
+
+```
+node node_modules/snarkjs/cli.js groth16 verify \
+build/kyc-checked/verification_key.json \
+build/kyc-checked/public.json \
+build/kyc-checked/proof.json
+```
+
+### 4. Export Solidity calldata
+```
+node node_modules/snarkjs/cli.js zkey export soliditycalldata \
+build/kyc-checked/public.json \
+build/kyc-checked/proof.json \
+> build/kyc-checked/solidity-calldata.txt
+```
+
+If the proof or public inputs changed, copy the new values from solidity-calldata.txt into:
+
+```
+test/KycCheckedPolicyVerifier.t.sol
+```
+
+### 5. Copy the generated verifier
+```
+cp \
+build/kyc-checked/Groth16Verifier.sol \
+src/KycCheckedGroth16Verifier.sol
+```
+
+### 6. Build and test the Solidity contracts
+```
+forge build
+Shell
+forge test \
+--match-contract KycCheckedPolicyVerifierTest \
+-vv
+```
