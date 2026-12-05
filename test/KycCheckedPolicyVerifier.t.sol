@@ -213,5 +213,72 @@ contract KycCheckedPolicyVerifierTest is Test {
         vm.expectRevert("invalid proof or policy");
 
         policyVerifier.enroll(a, b, c, signals);
-    }                    
+    }
+
+    function testBenchmarkTotalVerifierDeploymentGas()
+        public
+    {
+        uint256 gasBefore = gasleft();
+
+        Groth16Verifier deployedGroth16Verifier =
+            new Groth16Verifier();
+
+        KycCheckedPolicyVerifier deployedPolicyVerifier =
+            new KycCheckedPolicyVerifier(
+                address(deployedGroth16Verifier)
+            );
+
+        uint256 deploymentGas =
+            gasBefore - gasleft();
+
+        /*
+        * Prevent unused-variable warnings and confirm that the wrapper
+        * points to the verifier deployed during this measurement.
+        */
+        assertEq(
+            address(deployedPolicyVerifier.verifier()),
+            address(deployedGroth16Verifier)
+        );
+
+        emit log_named_uint(
+            "KYC total verifier deployment gas",
+            deploymentGas
+        );
+    }     
+
+    function testBenchmarkSuccessfulEnrollmentGas()
+        public
+    {
+        (
+            uint256[2] memory a,
+            uint256[2][2] memory b,
+            uint256[2] memory c,
+            uint256[4] memory signals
+        ) = validProof();
+
+        vm.prank(SUBJECT_WALLET);
+
+        uint256 gasBefore = gasleft();
+
+        policyVerifier.enroll(
+            a,
+            b,
+            c,
+            signals
+        );
+
+        uint256 enrollmentGas =
+            gasBefore - gasleft();
+
+        assertTrue(
+            policyVerifier.isEligible(
+                SUBJECT_WALLET
+            )
+        );
+
+        emit log_named_uint(
+            "KYC successful enrollment gas",
+            enrollmentGas
+        );
+    }                       
 }
