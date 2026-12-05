@@ -1,0 +1,74 @@
+{
+  "benchmarkDefinition": {
+    "proofTime": "snarkjs groth16 prove only; witness generation and setup excluded",
+    "proofSize": "ABI-encoded enroll() calldata, including the 4-byte function selector, Groth16 proof, and public signals",
+    "warmupRuns": 5,
+    "measuredRuns": 30
+  },
+  "environment": {
+    "node": "v24.11.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 7745HX with Radeon Graphics",
+    "logicalCpuCount": 16,
+    "totalMemoryBytes": 16343449600
+  },
+  "results": [
+    {
+      "policy": "KYC-checked",
+      "publicSignals": 4,
+      "proofTime": {
+        "runs": 30,
+        "meanMs": 720.6872664,
+        "medianMs": 712.2195609999999,
+        "standardDeviationMs": 32.607767768147134,
+        "p95Ms": 759.8964541499997,
+        "minimumMs": 672.7025659999999,
+        "maximumMs": 862.6732470000006
+      },
+      "enrollmentCalldataBytes": 388
+    },
+    {
+      "policy": "KYC + professional investor",
+      "publicSignals": 4,
+      "proofTime": {
+        "runs": 30,
+        "meanMs": 716.2878740333327,
+        "medianMs": 713.9341760000025,
+        "standardDeviationMs": 22.003189815747035,
+        "p95Ms": 748.2122149499999,
+        "minimumMs": 676.3655119999967,
+        "maximumMs": 756.255584999999
+      },
+      "enrollmentCalldataBytes": 388
+    },
+    {
+      "policy": "KYC + residence",
+      "publicSignals": 5,
+      "proofTime": {
+        "runs": 30,
+        "meanMs": 725.9865129000001,
+        "medianMs": 725.9393354999957,
+        "standardDeviationMs": 25.164832582962767,
+        "p95Ms": 763.6856613500033,
+        "minimumMs": 682.0346120000031,
+        "maximumMs": 784.9715189999988
+      },
+      "enrollmentCalldataBytes": 420
+    },
+    {
+      "policy": "KYC + tax residence + encrypted TIN",
+      "publicSignals": 11,
+      "proofTime": {
+        "runs": 30,
+        "meanMs": 907.4376639666666,
+        "medianMs": 898.0935535000026,
+        "standardDeviationMs": 57.20312270595151,
+        "p95Ms": 936.5875953500013,
+        "minimumMs": 861.5195789999998,
+        "maximumMs": 1197.0327819999948
+      },
+      "enrollmentCalldataBytes": 612
+    }
+  ]
+}

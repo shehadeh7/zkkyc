@@ -213,5 +213,70 @@ contract KycProfessionalInvestorPolicyVerifierTest is Test {
         vm.expectRevert("invalid proof or policy");
 
         policyVerifier.enroll(a, b, c, signals);
-    }                    
+    }      
+
+    function testBenchmarkTotalVerifierDeploymentGas()
+        public
+    {
+        uint256 gasBefore = gasleft();
+
+        KycProfessionalInvestorGroth16Verifier
+            deployedGroth16Verifier =
+                new KycProfessionalInvestorGroth16Verifier();
+
+        KycProfessionalInvestorPolicyVerifier
+            deployedPolicyVerifier =
+                new KycProfessionalInvestorPolicyVerifier(
+                    address(deployedGroth16Verifier)
+                );
+
+        uint256 deploymentGas =
+            gasBefore - gasleft();
+
+        assertEq(
+            address(deployedPolicyVerifier.verifier()),
+            address(deployedGroth16Verifier)
+        );
+
+        emit log_named_uint(
+            "KYC professional investor total verifier deployment gas",
+            deploymentGas
+        );
+    }
+
+    function testBenchmarkSuccessfulEnrollmentGas()
+        public
+    {
+        (
+            uint256[2] memory a,
+            uint256[2][2] memory b,
+            uint256[2] memory c,
+            uint256[4] memory signals
+        ) = validProof();
+
+        vm.prank(SUBJECT_WALLET);
+
+        uint256 gasBefore = gasleft();
+
+        policyVerifier.enroll(
+            a,
+            b,
+            c,
+            signals
+        );
+
+        uint256 enrollmentGas =
+            gasBefore - gasleft();
+
+        assertTrue(
+            policyVerifier.isEligible(
+                SUBJECT_WALLET
+            )
+        );
+
+        emit log_named_uint(
+            "KYC professional investor successful enrollment gas",
+            enrollmentGas
+        );
+    }                  
 }
